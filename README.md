@@ -3,7 +3,6 @@
 A wearable IoT-based soldier safety system designed to monitor real-time vitals and environmental hazards during military operations.
 The strap integrates biomedical sensors, environmental detectors, GPS tracking, GSM-based alerting, and fall/orientation detection — all processed using a distributed dual-microcontroller architecture (Arduino Mega + Arduino Nano).
 
-<p align="center"> <img src="https://img.shields.io/badge/Platform-Arduino%20Mega%20%7C%20Nano-blue?style=for-the-badge"> <img src="https://img.shields.io/badge/Communication-GSM%20%7C%20GPS-green?style=for-the-badge"> <img src="https://img.shields.io/badge/Sensors-Health%20%7C%20Environment-red?style=for-the-badge"> <img src="https://img.shields.io/badge/Category-IoT%20%7C%20Embedded-yellow?style=for-the-badge"> <img src="https://img.shields.io/badge/Status-Completed-success?style=for-the-badge"> </p>
 📘 Overview
 
 The Smart Soldier Strap is a compact, lightweight health & safety monitoring system used to support soldiers during battlefield operations.
@@ -70,6 +69,8 @@ Manual SOS button
 HR | SpO2 | Temp | Gas | Metal | Orientation
 
 📁 Project Folder Structure
+
+```
 Smart Soldier Strap – Health & Safety Monitoring System/
 │
 ├── code/
@@ -106,6 +107,7 @@ Smart Soldier Strap – Health & Safety Monitoring System/
 │
 ├── requirements.txt
 └── README.md
+```
 
 🔌 Hardware Components
 🎯 Microcontrollers
