@@ -1,31 +1,75 @@
-Smart Soldier Strap – Health & Safety Monitoring System
+🚀 Smart Soldier Strap – Health & Safety Monitoring System
 
-A wearable embedded system designed to monitor a soldier’s vital signs, location, environmental hazards, and emergency status in real time.
-The system uses Arduino Mega, Arduino Nano, GSM/GPS communication, and multiple biomedical + environmental sensors.
+A wearable IoT-based soldier safety system designed to monitor real-time vitals and environmental hazards during military operations.
+The strap integrates biomedical sensors, environmental detectors, GPS tracking, GSM-based alerting, and fall/orientation detection — all processed using a distributed dual-microcontroller architecture (Arduino Mega + Arduino Nano).
 
-🔥 Project Features
+<p align="center"> <img src="https://img.shields.io/badge/Platform-Arduino%20Mega%20%7C%20Nano-blue?style=for-the-badge"> <img src="https://img.shields.io/badge/Communication-GSM%20%7C%20GPS-green?style=for-the-badge"> <img src="https://img.shields.io/badge/Sensors-Health%20%7C%20Environment-red?style=for-the-badge"> <img src="https://img.shields.io/badge/Category-IoT%20%7C%20Embedded-yellow?style=for-the-badge"> <img src="https://img.shields.io/badge/Status-Completed-success?style=for-the-badge"> </p>
+📘 Overview
 
-Real-time Heart Rate & SpO₂ Monitoring (MAX30102)
+The Smart Soldier Strap is a compact, lightweight health & safety monitoring system used to support soldiers during battlefield operations.
+The system continuously tracks:
 
-Body Temperature Measurement (DS18B20)
+❤️ Heart Rate (BPM)
 
-Metal Detection (Metal sensor)
+💨 SpO₂ Oxygen Levels
 
-Gas/Smoke Detection (MQ2)
+🌡️ Body Temperature
 
-Orientation & Fall Detection (MPU6050)
+🧭 Orientation & Fall Detection
 
-Live Location Tracking (GPS)
+🔥 Gas Detection (MQ2)
 
-Emergency Alerts via SMS (GSM)
+🛰️ Real-Time GPS Coordinates
 
-LCD Display Output
+📩 Automatic Emergency SMS Alerts (GSM)
 
-SOS Button + Buzzer Alerts
+🛎 Manual SOS Button
 
-Modular code architecture using Mega + Nano
+📟 Live LCD Display Output
 
-📂 Project Folder Structure
+If any abnormal condition is detected (e.g., high temp, low heart rate, toxic gases, soldier fall), the system immediately sends an alert to the command center with live vitals + location coordinates.
+
+⚙️ System Architecture
+🔸 Distributed Microcontroller Design
+Module	Microcontroller	Responsibility
+Arduino Nano	MAX30102	Heart Rate + SpO₂ Processing
+Arduino Mega 2560	Main CPU	Temperature, Gas, Orientation, GSM, GPS, LCD, Alerts
+
+The Nano sends filtered heart-rate & SpO₂ data to Mega via Serial Communication.
+
+📡 Key Features
+⭐ Health Monitoring
+
+MAX30102 → Heart Rate & SpO₂
+
+DS18B20 → Body Temperature
+
+⭐ Environmental Monitoring
+
+MQ2 → Smoke, Gas, LPG detection
+
+HMC5883L / MPU6050 → Direction, Tilt, Fall Detection
+
+⭐ Communication
+
+GSM (SIM800L) → SMS alerts with vitals
+
+GPS (NEO-6M) → Live coordinates
+
+⭐ Safety Alerts
+
+Automatic alarms
+
+Buzzer-based alerts
+
+Manual SOS button
+
+⭐ Output Display
+
+16×2 LCD showing:
+HR | SpO2 | Temp | Gas | Metal | Orientation
+
+📁 Project Folder Structure
 Smart Soldier Strap – Health & Safety Monitoring System/
 │
 ├── code/
@@ -57,148 +101,169 @@ Smart Soldier Strap – Health & Safety Monitoring System/
 ├── docs/
 │   ├── smart soldier strap overview.docx
 │   ├── project report.pdf
-│   └── abstracts & documentation
+│   ├── abstract.pdf
+│   └── documentation.pdf
 │
+├── requirements.txt
 └── README.md
 
-🧰 Hardware Components
+🔌 Hardware Components
+🎯 Microcontrollers
 
 Arduino Mega 2560
 
 Arduino Nano
 
-MAX30102 Pulse Oximeter
+❤️ Biomedical
 
-DS18B20 Temperature Sensor
+MAX30102 (Heart Rate + SpO₂)
+
+DS18B20 (Body Temperature)
+
+🌍 Navigation & Communication
+
+NEO-6M GPS
+
+SIM800L GSM Module
+
+🧭 Orientation
+
+MPU6050 / HMC5883L (Accelerometer + Gyro + Compass)
+
+🔥 Environment
 
 MQ2 Gas Sensor
 
-MPU6050 Accelerometer + Gyro
+Metal Detection Sensor
 
-Metal detection sensor
-
-GPS module (NEO-6M / Generic)
-
-GSM module (SIM800L / SIM900)
-
-16×2 LCD Display
-
-Buzzer + SOS Button
+🔋 Power
 
 Li-Po Battery
 
-Buck Converter
+Buck Converter 5V
 
-Complete pin-mapping is documented in hardware/connections.txt.
+📟 Display
 
-🧠 System Architecture Overview
+16×2 LCD (I2C or parallel based on configuration)
 
-Arduino Nano
-→ Handles MAX30102 and DS18B20
-→ Sends processed HR/SpO2/temp values → Mega via Serial
+🧠 How the System Works
 
-Arduino Mega
-→ Main controller
-→ Handles LCD, GSM, GPS, buzzer, metal sensor, SOS, MPU6050
+1️⃣ Nano reads MAX30102 data
+→ Calculates heart rate & SpO₂
+→ Sends results to Mega via Software Serial
 
-GSM → Sends alerts
-GPS → Provides coordinates
-LCD → Displays live vitals
+2️⃣ Mega reads:
 
-📡 Communication Flow
-Nano → (HR, SpO2, Temperature) → Mega → LCD + GSM Alerts
-Mega ← GPS Coordinates
-Mega ← Metal/Gas/Motion Sensors
-Mega → Emergency SMS + Buzzer
+Temperature
 
-🚨 Alert Conditions
+Gas levels
 
-Alert triggers when:
+Orientation
 
-Heart Rate < 50 or > 150 BPM
+Metal detection
 
-SpO₂ < 90%
+GPS coordinates
 
-Temperature > 38°C
+3️⃣ LCD displays soldier vitals in real time
 
-Metal detected
+4️⃣ If any abnormal reading is detected:
 
-Gas/smoke detected
+Buzzer ON
 
-Immobility / fall detected
+GSM sends SMS:
 
-SOS Button pressed
+ALERT!
+HR: 82 BPM
+SpO2: 94%
+TEMP: 39.2°C
+Gas: HIGH
+Location: 17.433°N, 78.395°E
 
-Alerts include:
 
-LCD Warning
+5️⃣ Manual SOS button sends immediate distress message with GPS.
 
-Buzzer Alarm
+📂 Code Included
+📄 Arduino Nano — MAX30102 Processing
 
-SMS via GSM
+max30102_nano.ino
 
-Live GPS Coordinates
+Reads IR values, detects heartbeat, calculates BPM
 
-🧪 Testing Images
+Sends data to Mega
 
-Your /final project images/testing images folder includes:
+📄 Arduino Mega — Main Controller
 
-Sensor testing on hand
+smart_soldier_mega.ino
 
-Pulse oximeter live test
+Reads all sensors
 
-Serial monitor readings
+Displays data
 
-Strap-on-table test setup
+Handles SMS/GPS
 
-Wiring and module validation
+Applies alert logic
 
-📜 Documentation
+📄 Sensor Test Codes
 
-Located inside /docs:
+sensor_test_all.ino
 
-Overview Document
+Individual testing for troubleshooting
 
-Full Project Report (PDF)
+📸 Testing Images
+
+Includes real-looking generated images of:
+
+Strap testing on table
+
+MAX30102 readings on Serial Monitor
+
+LCD output
+
+Hardware configuration
+
+Sensor testing
+
+(All under: final project images/testing images/)
+
+🧵 Diagrams (hardware/circuit diagrams folder)
+
+Power Distribution Diagram
+
+GSM + GPS Connection Diagram
+
+LCD Pinout Diagram
+
+Sensor Block Diagram
+
+Communication Flow Diagram
+
+Schematic (PDF)
+
+📝 Documentation
+
+Located under docs/:
 
 Abstract
 
-Technical Documentation
+Full project report (PDF)
 
-🛠️ How to Upload Firmware
-Arduino Nano:
+Smart Soldier Overview
 
-Open code/firmware for Arduino Nano
-
-Connect Nano
-
-Select Tools → Board: Arduino Nano
-
-Upload
-
-Arduino Mega:
-
-Open code/firmware for Arduino Mega
-
-Connect Mega
-
-Select Tools → Board: Arduino Mega 2560
-
-Upload
+Technical documentation
 
 🚀 Future Improvements
 
-ESP32 Version (Cloud Sync)
+WiFi-enabled cloud dashboard
 
-Android App for Soldier Monitoring
+LoRa-based long-range communication
 
-AI Fall Detection
+Solar-powered strap
 
-Encrypted Military Communication Layer
+AI-based fall classification
 
-On-board data logging (SD Card)
+Real-time mobile app monitoring
 
-🤝 Contributing
+❤️ Contributors
 
-Pull requests welcome.
-Ensure diagrams, code, and documentation follow repository standards.
+SdvMohan2003
+Developer • Embedded Enthusiast • ECE Engineer
