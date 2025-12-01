@@ -1,0 +1,20 @@
+# Arduino Libraries (install via Arduino Library Manager)
+MAX30105
+SparkFun MAX3010x Sensor Library
+heartRate
+DallasTemperature
+OneWire
+LiquidCrystal
+SoftwareSerial
+Wire
+Adafruit MPU6050
+Adafruit Unified Sensor
+TinyGPS++    # if using C++ GPS library
+
+# Optional Python tools for data logging / serial monitoring
+pyserial==3.5
+matplotlib==3.7.1
+pandas==1.5.3
+
+# Optional CLI Tools
+arduino-cli  # for compiling/uploading via command line

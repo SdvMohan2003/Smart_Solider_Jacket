@@ -1,0 +1,107 @@
+SMART SOLDIER STRAP – FULL WIRING CONNECTIONS
+(Sourced from schematic.pdf)
+
+------------------------------------------------
+1. ARDUINO MEGA 2560 – MAIN CONTROLLER
+------------------------------------------------
+POWER PINS:
+5V  -> System 5V line
+GND -> Common Ground
+
+------------------------------------------------
+2. DS18B20 TEMPERATURE SENSOR
+------------------------------------------------
+VIN  -> 5V
+INFO -> Digital Pin (via One-Wire)
+GND  -> GND
+
+------------------------------------------------
+3. MAX30102 PULSE OXIMETER (via Arduino Nano)
+------------------------------------------------
+VIN  -> 3.3V
+GND  -> GND
+SCL  -> A5 (I2C Clock)
+SDA  -> A4 (I2C Data)
+INT  -> Not used
+
+------------------------------------------------
+4. METAL SENSOR
+------------------------------------------------
+VCC  -> 5V
+SIGNAL (Black) -> Arduino Mega A0
+GND (Blue) -> GND
+
+------------------------------------------------
+5. LCD 16×2 DISPLAY
+------------------------------------------------
+VSS -> GND
+VDD -> 5V
+VO  -> Middle pin (contrast)
+RS  -> Pin 22
+RW  -> GND
+E   -> Pin 23
+DB0 -> Pin 24
+DB1 -> Pin 25
+DB2 -> Pin 26
+DB3 -> Pin 27
+DB4 -> Pin 28
+DB5 -> Pin 29
+DB6 -> Pin 30
+DB7 -> Pin 31
+A   -> 5V
+K   -> GND
+
+------------------------------------------------
+6. GSM MODULE
+------------------------------------------------
+VCC -> 5V
+GND -> GND
+TX  -> RX (Pin 19)
+RX  -> TX (Pin 18)
+
+------------------------------------------------
+7. GPS MODULE (Cheap GPS / NEO-6M)
+------------------------------------------------
+VCC -> 5V
+GND -> GND
+TX  -> RX1 (Pin 19)
+RX  -> TX1 (Pin 18)
+
+------------------------------------------------
+8. BUZZER
+------------------------------------------------
+Positive  -> Arduino Mega Pin 2
+Negative  -> GND
+
+------------------------------------------------
+9. EMERGENCY BUTTON
+------------------------------------------------
+One side -> GND
+Other side -> Arduino Mega Pin 5
+
+------------------------------------------------
+10. COMPASS SENSOR – HMC5883L
+------------------------------------------------
+VCC -> 3.3V / 5V (module dependent)
+GND -> GND
+SCL -> Arduino Mega Pin 21 (I2C Clock)
+SDA -> Arduino Mega Pin 20 (I2C Data)
+DRDY -> Not required
+
+------------------------------------------------
+11. ARDUINO NANO (Handles MAX30102 + DS18B20)
+------------------------------------------------
+TX  -> Arduino Mega RX0
+RX  -> Arduino Mega TX0
+GND -> GND
+5V  -> 5V
+
+I2C from Nano → MAX30102:
+A4 -> SDA
+A5 -> SCL
+
+DS18B20:
+D2 or D7 (as per sketch) -> DS18B20 INFO pin
+
+------------------------------------------------
+END OF FILE
